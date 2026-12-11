@@ -14,14 +14,16 @@
   var DEFAULT_START = "2026-10-26";
   var AZE_FROM = 28;      // el ácido azelaico entra el día 29 del plan (semana 5)
   var PLAN_WEEKS = 12;
-  var PRODUCTS = ["ret", "nia", "bha", "aze", "spf"];
+  var PRODUCTS = ["ret", "nia", "bha", "aze", "spf", "arb"];
+  var AX_RAMP = 14;       // axilas: las primeras 2 semanas, azelaico una noche sí y otra no
   var PHASES = [
     { n: 1, from: 0, to: 27, name: "Fase 1", span: "Semanas 1–4", cycle: ["bha", "ret", "rest", "rest"], blurb: "Tu piel se acostumbra: una noche de cada activo y dos de descanso." },
     { n: 2, from: 28, to: 55, name: "Fase 2", span: "Semanas 5–8", cycle: ["bha", "ret", "ret", "rest"], blurb: "El Differin sube a 2 de cada 4 noches y entra el azelaico en la mañana." },
     { n: 3, from: 56, to: Infinity, name: "Fase 3", span: "Mes 3 en adelante", cycle: ["bha", "ret", "ret", "ret"], blurb: "Differin 3 de cada 4 noches. Si te irrita, usa las pausas." }
   ];
   var RE = /^(\d{4})-(\d{2})-(\d{2})$/;
-  var ALL = { am: ["am_clean", "am_nia", "am_aze", "am_hb", "am_spf"], pm: ["pm_clean", "pm_bha", "pm_ret", "pm_hb"], ex: ["photo0", "photo"] };
+  var ALL = { am: ["am_clean", "am_nia", "am_aze", "am_hb", "am_spf"], pm: ["pm_clean", "pm_bha", "pm_ret", "pm_hb"], ex: ["photo0", "photo"], ax: ["ax_am", "ax_pm"] };
+  var PARTS = ["am", "pm", "ex", "ax"];
 
   /* ---------- fechas (texto AAAA-MM-DD, sin zonas horarias) ---------- */
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -63,12 +65,13 @@
     pauses.sort();
     var os = raw && raw.opened && typeof raw.opened === "object" ? raw.opened : {}, opened = {};
     PRODUCTS.forEach(function (k) { if (valid(os[k])) opened[k] = os[k]; });
-    return { start: start, pauses: pauses, opened: opened };
+    var axStart = raw && valid(raw.axStart) ? raw.axStart : null;
+    return { start: start, pauses: pauses, opened: opened, axStart: axStart };
   }
   function cleanDay(raw) {
-    var out = { am: {}, pm: {}, ex: {}, skin: null, spots: null, note: "" };
+    var out = { am: {}, pm: {}, ex: {}, ax: {}, skin: null, spots: null, note: "" };
     if (!raw || typeof raw !== "object") return out;
-    ["am", "pm", "ex"].forEach(function (k) {
+    PARTS.forEach(function (k) {
       var src = raw[k];
       if (src && typeof src === "object") ALL[k].forEach(function (id) { if (src[id] === true) out[k][id] = true; });
     });
@@ -78,13 +81,13 @@
     return out;
   }
   function isEmptyDay(d) {
-    return !Object.keys(d.am).length && !Object.keys(d.pm).length && !Object.keys(d.ex).length &&
+    return PARTS.every(function (k) { return !Object.keys(d[k]).length; }) &&
       d.skin === null && d.spots === null && !d.note;
   }
   /* Junta dos registros del mismo día sin perder nada palomeado. */
   function mergeDay(a, b) {
     var out = cleanDay(null);
-    ["am", "pm", "ex"].forEach(function (k) {
+    PARTS.forEach(function (k) {
       Object.keys(a[k]).forEach(function (id) { out[k][id] = true; });
       Object.keys(b[k]).forEach(function (id) { out[k][id] = true; });
     });
@@ -138,7 +141,22 @@
     if (f.kind === "pre") { if (f.toStart === 1) ex.push("photo0"); }
     else if (dow(date) === 0) ex.push("photo");
     var opt = f.kind === "pause" ? { am_nia: true, am_aze: true } : {};
-    return { info: f, am: am, pm: pm, ex: ex, opt: opt };
+    var a = axInfo(date, st);
+    var ax = !a ? [] : a.pm ? ["ax_am", "ax_pm"] : ["ax_am"];
+    return { info: f, am: am, pm: pm, ex: ex, opt: opt, ax: ax, axInfo: a };
+  }
+  /* Rutina de axilas: va aparte del plan de la cara y no se recorre con las pausas.
+     Mañana: niacinamida (y arbutina desde que la abres). Noche: azelaico. */
+  function axInfo(date, st) {
+    if (!st.axStart || date < st.axStart) return null;
+    var idx = diff(st.axStart, date);
+    var o = st.opened || {};
+    return {
+      idx: idx, day: idx + 1, week: Math.floor(idx / 7) + 1,
+      ramp: idx < AX_RAMP, rampEnd: add(st.axStart, AX_RAMP - 1),
+      pm: idx >= AX_RAMP || idx % 2 === 0,
+      arb: !!(o.arb && date >= o.arb)
+    };
   }
   function status(date, st, day) {
     var s = steps(date, st), done = 0, total = 0, amOk = true, pmOk = true;
@@ -158,23 +176,40 @@
     for (var i = 0; i < limit; i++) { var d = add(from, i); if (pred(d)) { c++; if (c >= n) return d; } }
     return null;
   }
-  /* Hasta cuándo alcanza cada envase según el plan, contando desde que lo abriste. */
+  /* Primer día en que lo usado llega a lo que trae el envase (contado en aplicaciones). */
+  function lasts(from, cap, use, limit) {
+    var total = 0;
+    for (var i = 0; i < limit; i++) {
+      var d = add(from, i);
+      total += use(d);
+      if (total >= cap) return d;
+    }
+    return null;
+  }
+  /* Hasta cuándo alcanza cada envase según el plan, contando desde que lo abriste.
+     Las axilas gastan lo mismo que la cara: 2 gotas o medio chícharo por axila. */
   function supply(st) {
-    function isRet(d) { return info(d, st).type === "ret"; }
-    function isBha(d) { return info(d, st).type === "bha"; }
-    function isAze(d) { return info(d, st).aze; }
+    function isRet(d) { return info(d, st).type === "ret" ? 1 : 0; }
+    function isBha(d) { return info(d, st).type === "bha" ? 1 : 0; }
+    function axAm(d) { return axInfo(d, st) ? 1 : 0; }
+    function axPm(d) { var a = axInfo(d, st); return a && a.pm ? 1 : 0; }
+    function niaUse(d) { return (d >= st.start ? 1 : 0) + axAm(d); }
+    function azeUse(d) { return (info(d, st).aze ? 1 : 0) + axPm(d); }
     var o = st.opened || {};
     function from(k, base) { return o[k] ? later(o[k], base) : base; }
-    var azeStart = nth(st.start, 1, isAze, 900);
+    var azeStart = nth(st.start, 1, function (d) { return info(d, st).aze; }, 900);
+    var azeBase = azeStart && st.axStart ? (st.axStart < azeStart ? st.axStart : azeStart) : (azeStart || st.axStart);
     var ret = from("ret", st.start), nia = from("nia", st.start), bha = from("bha", st.start), spf = from("spf", st.start);
-    var aze = azeStart ? from("aze", azeStart) : null;
+    var aze = azeBase ? from("aze", azeBase) : null;
+    var arb = o.arb ? (st.axStart ? later(o.arb, st.axStart) : o.arb) : null;
     return {
       azeStart: azeStart,
-      ret: { from: ret, until: nth(ret, 30, isRet, 900) },
-      nia: { from: nia, until: add(nia, 149) },
-      bha: { from: bha, until: nth(bha, 150, isBha, 900) },
-      aze: aze ? { from: aze, until: nth(aze, 100, isAze, 900) } : null,
-      spf: { from: spf, until: add(spf, 39) }
+      ret: { from: ret, until: lasts(ret, 30, isRet, 900) },
+      nia: { from: nia, until: lasts(nia, 150, niaUse, 900) },
+      bha: { from: bha, until: lasts(bha, 150, isBha, 900) },
+      aze: aze ? { from: aze, until: lasts(aze, 100, azeUse, 900) } : null,
+      spf: { from: spf, until: add(spf, 39) },
+      arb: arb ? { from: arb, until: lasts(arb, 150, axAm, 900) } : null
     };
   }
 
@@ -183,6 +218,6 @@
     valid: valid, add: add, diff: diff, dow: dow, today: today, shortDate: shortDate, longDate: longDate,
     monthLabel: monthLabel, daysInMonth: daysInMonth,
     cleanSettings: cleanSettings, cleanDay: cleanDay, isEmptyDay: isEmptyDay, mergeDay: mergeDay, parseBackup: parseBackup,
-    info: info, steps: steps, status: status, spfStreak: spfStreak, supply: supply
+    info: info, steps: steps, status: status, axInfo: axInfo, spfStreak: spfStreak, supply: supply
   };
 });

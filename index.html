@@ -279,6 +279,11 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
 .p-last{background:var(--surface-2);border-radius:8px;padding:10px 12px;font-size:.92rem;display:flex;flex-direction:column;gap:6px}
 .renew{display:flex;flex-direction:column;gap:8px}
 .renew:empty{display:none}
+.ax-cta{display:flex;flex-direction:column;gap:10px;padding:2px 0 12px}
+.ax-cta p{max-width:60ch}
+.ax-cta .st-link{align-self:center}
+.ax-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.ax-card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 
 /* Rules + timeline */
 .rules{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r);padding:16px}
@@ -398,6 +403,23 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
       </div>
     </div>
 
+    <div class="blk" id="blk-ax" hidden>
+      <div class="blk-head">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2.6C10 2.6 4.9 8.5 4.9 12.1a5.1 5.1 0 0 0 10.2 0C15.1 8.5 10 2.6 10 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <h3>Axilas</h3>
+        <span class="count" id="c-ax" hidden>0/2</span>
+      </div>
+      <div class="ax-cta" id="ax-cta" hidden>
+        <p>Rutina aparte para aclarar las axilas: niacinamida y arbutina en la mañana, azelaico en la noche. Empiezas con lo que ya tienes y la arbutina la agregas cuando te llegue.</p>
+        <div class="row">
+          <button type="button" class="btn" id="ax-go">Empezar hoy</button>
+          <a href="#axilas" class="st-link">Cómo funciona</a>
+        </div>
+      </div>
+      <ul class="steps" id="ax"></ul>
+      <p class="blk-note" id="ax-note" hidden></p>
+    </div>
+
     <div class="blk" id="blk-ex" hidden>
       <div class="blk-head"><h3>Hoy también</h3></div>
       <ul class="steps" id="ex"></ul>
@@ -506,6 +528,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
           <div><dt>Es normal</dt><dd>Si hace bolitas, estás poniendo de más o no esperas lo suficiente.</dd></div>
           <div><dt>Pausa si</dt><dd>Te da comezón o rojez que no se quita. En ese caso úsala un día sí y uno no.</dd></div>
           <div><dt>Ojo</dt><dd>Con el azelaico va primero la niacinamida. No la mezcles con vitamina C pura.</dd></div>
+          <div><dt>Axilas</dt><dd>En la mañana, 2 gotas por axila, después de la arbutina.</dd></div>
         </dl>
         <div class="p-last"><p id="ro-nia"></p><div class="renew" id="rn-nia"></div></div>
       </div>
@@ -521,8 +544,24 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
           <div><dt>Cómo</dt><dd>Después de la niacinamida y antes de Hydro Boost.</dd></div>
           <div><dt>Es normal</dt><dd>Picor o comezón leve los primeros días.</dd></div>
           <div><dt>Pausa si</dt><dd>El ardor o la comezón no se quitan después de unos días.</dd></div>
+          <div><dt>Axilas</dt><dd>En la noche, medio chícharo por axila. Las primeras 2 semanas, una noche sí y otra no.</dd></div>
         </dl>
         <div class="p-last"><p id="ro-aze"></p><div class="renew" id="rn-aze"></div></div>
+      </div>
+    </details>
+
+    <details class="prod" id="p-arb">
+      <summary><span class="p-role">Antimanchas · axilas en la mañana</span><span class="p-name">The Ordinary Alpha Arbutin 2% + HA</span><span class="p-when">30 ml</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="p-body">
+        <p class="p-what">Frena la enzima que fabrica el pigmento, así que la zona oscura se va aclarando poco a poco. Es suave y se lleva bien con la niacinamida.</p>
+        <dl class="p-facts">
+          <div><dt>Cuánto</dt><dd>2 gotas por axila.</dd></div>
+          <div><dt>Cómo</dt><dd>En la mañana, con la axila limpia y bien seca. Primero la arbutina, luego la niacinamida. Deja que sequen 2–3 minutos y ya te pones el desodorante.</dd></div>
+          <div><dt>Es normal</dt><dd>Que se sienta un poco pegajosa unos minutos.</dd></div>
+          <div><dt>Pausa si</dt><dd>Te da comezón, ardor o se pone roja.</dd></div>
+          <div><dt>Resultados</dt><dd>Es de meses: los primeros cambios se notan entre la semana 8 y la 12.</dd></div>
+        </dl>
+        <div class="p-last"><p id="ro-arb"></p><div class="renew" id="rn-arb"></div></div>
       </div>
     </details>
 
@@ -597,6 +636,18 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
     <li><span class="when">Semanas 6–12</span><p>Menos puntos negros y poros más limpios. Si a las 12 semanas no ves cambio, ve con un dermatólogo.</p></li>
     <li><span class="when">Meses 3–6</span><p>Las manchitas se aclaran. Van más rápido si nunca te saltas el bloqueador.</p></li>
   </ol>
+  <div class="ax-card" id="axilas">
+    <h3>Axilas</h3>
+    <p>Lo que más las oscurece es la irritación: el rastrillo, el desodorante y el roce. Si eso sigue, los productos no alcanzan.</p>
+    <ul>
+      <li>Deja el rastrillo: usa trimmer o rasuradora eléctrica y deja 1–2 mm de vello.</li>
+      <li>No te pongas los productos en piel recién rasurada, irritada o con heridas.</li>
+      <li>Desodorante sin alcohol ni perfume, y ya que sequen los sueros.</li>
+      <li>Ropa que no te roce las axilas.</li>
+      <li>Es de meses: los primeros cambios se notan entre la semana 8 y la 12.</li>
+      <li>Si ahí la piel se siente gruesa y aterciopelada, y no nomás oscura, ve con un médico: puede ser otra cosa que no se quita con cremas.</li>
+    </ul>
+  </div>
   <div class="scars">
     <h3>Los hoyitos</h3>
     <p>Las cremas no rellenan las cicatrices hundidas. Para esas toca dermatólogo: microneedling, láser fraccionado o subcisión.</p>
@@ -615,6 +666,11 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
       <p class="set-lab">Noches en pausa</p>
       <ul class="chips" id="pauses"></ul>
       <p class="hint" id="pauses-empty">Sin pausas.</p>
+    </div>
+    <div class="set-row">
+      <label class="set-lab" for="ax-start">Rutina de axilas: empecé el</label>
+      <input type="date" id="ax-start">
+      <p class="hint" id="ax-start-hint"></p>
     </div>
     <div class="set-row">
       <p class="set-lab">Respaldo</p>
@@ -691,6 +747,8 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
     pm_bha: { name: "Ácido salicílico", sub: "3–4 gotas en zona T, nariz y barbilla", how: "En la cara seca. Es normal un hormigueo leve unos segundos. Espera 1 o 2 minutos y sigue con Hydro Boost. No se enjuaga.", prod: "p-bha" },
     pm_ret: { name: "Differin", sub: "Un chícharo para toda la cara", how: "Pon 5 puntitos (frente, cada mejilla, nariz y barbilla) y extiende en capa delgada. Lejos de los ojos, de las comisuras de la nariz y de los labios. Poner más no funciona mejor, solo irrita.", prod: "p-ret" },
     pm_hb: { name: "Hydro Boost", sub: "Capa ligera", how: "Hidrata y protege la piel mientras los activos trabajan. Si te sientes reseco, ponte un poco más.", prod: "p-hb" },
+    ax_am: { name: "Mañana: arbutina + niacinamida", sub: "2 gotas de cada una por axila", how: "Con la axila limpia y bien seca. Primero la arbutina, luego la niacinamida. Deja que sequen 2–3 minutos y ya te pones el desodorante (sin alcohol ni perfume).", prod: "p-arb" },
+    ax_pm: { name: "Noche: ácido azelaico", sub: "Medio chícharo por axila", how: "Con la axila limpia y seca, en capa delgada. Deja que seque antes de acostarte. Si pica mucho o se pone roja, descansa 2 o 3 noches.", prod: "p-aze" },
     photo0: { name: "Foto del antes", sub: "Hoy, antes de empezar", how: "Con luz de ventana y sin flash: una de frente y una de cada lado. Cada domingo repites la misma foto y cada 4 semanas comparas.", prod: null },
     photo: { name: "Foto de progreso", sub: "Misma luz y mismo ángulo", how: "Día a día no se nota el cambio; comparando cada 4 semanas sí. Usa la misma luz y el mismo ángulo que en la foto del antes.", prod: null }
   };
@@ -775,12 +833,16 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
     ensureDay(date).note = text.slice(0, 500);
     touch(700);
   }
-  function setSettings(next) {
+  /* Cambia solo lo que viene en patch y conserva lo demás de los ajustes. */
+  function setSettings(patch) {
+    var next = {};
+    Object.keys(S.settings).forEach(function (k) { next[k] = S.settings[k]; });
+    Object.keys(patch).forEach(function (k) { next[k] = patch[k]; });
     S.settings = K.cleanSettings(next);
     touch();
     render();
   }
-  function setPauses(list) { setSettings({ start: S.settings.start, pauses: list, opened: S.settings.opened }); }
+  function setPauses(list) { setSettings({ pauses: list }); }
   function togglePause(date) {
     var p = S.settings.pauses.slice(), i = p.indexOf(date);
     if (i >= 0) p.splice(i, 1); else p.push(date);
@@ -793,13 +855,17 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
   }
   function setStart(v) {
     if (!K.valid(v)) { renderSettings(); return; }
-    setSettings({ start: v, pauses: S.settings.pauses, opened: S.settings.opened });
+    setSettings({ start: v });
+  }
+  function setAxStart(v) {
+    if (v && !K.valid(v)) { renderSettings(); return; }
+    setSettings({ axStart: v || null });
   }
   function setOpened(prod, date) {
     var o = {};
     Object.keys(S.settings.opened).forEach(function (k) { o[k] = S.settings.opened[k]; });
     o[prod] = date;
-    setSettings({ start: S.settings.start, pauses: S.settings.pauses, opened: o });
+    setSettings({ opened: o });
   }
   function select(date, scroll) {
     S.sel = date;
@@ -870,15 +936,25 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
     if (f.kind === "pause") return "Pausa · retomas con el día " + f.day;
     return "Día " + f.day + " · semana " + f.week + " · noche " + f.night + " de 4";
   }
-  function stepText(id, type, opt) {
+  function stepText(id, type, opt, date) {
     var d = STEPS[id], t = { name: d.name, sub: d.sub, how: d.how, prod: d.prod };
+    if (id === "ax_am" || id === "ax_pm") {
+      var a = K.axInfo(date, S.settings);
+      if (id === "ax_am" && a && !a.arb) {
+        t.name = "Mañana: niacinamida";
+        t.sub = "2 gotas por axila";
+        t.how = "Con la axila limpia y bien seca. Deja que seque 2–3 minutos y ya te pones el desodorante (sin alcohol ni perfume). Cuando te llegue la arbutina, en Productos toca «La abrí hoy» y se agrega aquí.";
+        t.prod = "p-nia";
+      }
+      if (id === "ax_pm" && a && a.ramp) t.sub = "Medio chícharo por axila · una noche sí y otra no hasta el " + K.shortDate(a.rampEnd);
+    }
     if (id === "pm_hb" && type === "ret") t.how += " Si el Differin te reseca, pon también una capa delgada antes del Differin (sándwich).";
     if (opt) t.sub = "Opcional hoy si la piel está irritada";
     return t;
   }
   var open = {};
   function stepRow(part, id, day, future, date, type, opt) {
-    var t = stepText(id, type, opt);
+    var t = stepText(id, type, opt, date);
     var checked = !!(day && day[part][id]);
     var li = el("li", "step");
     li.setAttribute("data-done", checked ? "true" : "false");
@@ -1044,6 +1120,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
     var azeStart = f.aze ? null : K.supply(st).azeStart;
     $("am-note").hidden = !azeStart;
     $("am-note").textContent = azeStart ? "El ácido azelaico entra el " + K.longDate(azeStart) + " (semana 5), después de la niacinamida." : "";
+    renderAx(date, day, future, s);
     if (s.ex.length) { fill($("ex"), "ex", s.ex, day, future, date, f.type, null); $("blk-ex").hidden = false; }
     else { $("ex").textContent = ""; $("blk-ex").hidden = true; }
     paintTimer();
@@ -1057,6 +1134,20 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
     var ta = $("note");
     if (doc.activeElement !== ta) ta.value = day ? day.note : "";
     renderAdvice(f, day, date);
+  }
+  function renderAx(date, day, future, s) {
+    var st = S.settings, a = s.axInfo, show = true, cta = false, note = "";
+    if (!st.axStart) { show = date >= S.today; cta = true; }
+    else if (!a) { show = date >= S.today; note = "Empiezas la rutina de axilas el " + shortY(st.axStart) + "."; }
+    else if (!a.pm) note = "Esta noche descansan las axilas: las primeras 2 semanas el azelaico va una noche sí y otra no.";
+    $("blk-ax").hidden = !show;
+    $("ax-cta").hidden = !cta;
+    var r = fill($("ax"), "ax", s.ax, day, future, date, s.info.type, null);
+    $("c-ax").hidden = !s.ax.length;
+    $("c-ax").textContent = r.done + "/" + r.req;
+    $("blk-ax").setAttribute("data-full", r.req > 0 && r.done === r.req ? "true" : "false");
+    $("ax-note").hidden = !note;
+    $("ax-note").textContent = note;
   }
   function renderCal() {
     var ym = S.month, st = S.settings;
@@ -1124,16 +1215,16 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
     if (until < S.today) return base + "ya se debió acabar (aprox. el " + shortY(until) + "). Cuando abras uno nuevo, toca «Abrí uno nuevo» para que vuelva a contar.";
     return base + "te alcanza aprox. hasta el " + shortY(until) + " (" + unit + ")." + (tail ? " " + tail : "");
   }
-  function renewBox(prod, show) {
+  function renewBox(prod, show, first) {
     var box = $("rn-" + prod);
     box.textContent = "";
     if (!show) return;
     if (renewAsk === prod) {
-      box.appendChild(el("p", null, "¿Abriste un envase nuevo hoy? Vuelvo a contar desde hoy cuánto te dura."));
+      box.appendChild(el("p", null, first ? "¿La abriste hoy? Desde hoy se agrega a tu mañana de axilas." : "¿Abriste un envase nuevo hoy? Vuelvo a contar desde hoy cuánto te dura."));
       var row = el("div", "row");
       var yes = el("button", "btn", "Sí, hoy");
       yes.type = "button";
-      yes.addEventListener("click", function () { renewAsk = null; setOpened(prod, S.today); toast("Listo, cuento desde hoy"); });
+      yes.addEventListener("click", function () { renewAsk = null; setOpened(prod, S.today); toast(first ? "Listo, ya está en tu rutina de axilas" : "Listo, cuento desde hoy"); });
       var no = el("button", "btn-ghost", "Cancelar");
       no.type = "button";
       no.addEventListener("click", function () { renewAsk = null; renderProducts(); });
@@ -1141,7 +1232,7 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
       row.appendChild(no);
       box.appendChild(row);
     } else {
-      var b = el("button", "link-btn", "Abrí uno nuevo");
+      var b = el("button", "link-btn", first ? "La abrí hoy" : "Abrí uno nuevo");
       b.type = "button";
       b.addEventListener("click", function () {
         renewAsk = prod;
@@ -1158,7 +1249,8 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
     $("ro-ret").textContent = supplyText(s.ret.from, s.ret.until, "unas 30 noches de Differin", "Compra otro una o dos semanas antes.") +
       (used ? " Llevas " + plural(used, "noche", "noches") + " con este tubo." : "");
     renewBox("ret", true);
-    $("ro-nia").textContent = supplyText(s.nia.from, s.nia.until, "unas 150 mañanas");
+    var axOn = !!(st.axStart && st.axStart <= t);
+    $("ro-nia").textContent = supplyText(s.nia.from, s.nia.until, axOn ? "contando cara y axilas" : "unas 150 mañanas");
     renewBox("nia", true);
     var yearOut = K.add(s.bha.from, 365);
     $("ro-bha").textContent = !s.bha.until || s.bha.until > yearOut
@@ -1166,11 +1258,16 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
       : supplyText(s.bha.from, s.bha.until, "unas 150 noches");
     renewBox("bha", true);
     $("aze-start").textContent = s.azeStart ? cap(K.longDate(s.azeStart)) + (s.azeStart.slice(0, 4) !== t.slice(0, 4) ? " de " + s.azeStart.slice(0, 4) : "") : "Semana 5";
-    var azeOn = s.aze && t >= s.azeStart;
-    $("ro-aze").textContent = !s.aze ? "" : azeOn ? supplyText(s.aze.from, s.aze.until, "unas 100 mañanas") : "Todavía no lo usas. Empiezas el " + shortY(s.azeStart) + ".";
+    var azeOn = s.aze && t >= s.aze.from;
+    $("ro-aze").textContent = !s.aze ? "" : azeOn ? supplyText(s.aze.from, s.aze.until, axOn ? "contando cara y axilas" : "unas 100 mañanas") : "Todavía no lo usas. Empiezas el " + shortY(s.aze.from) + ".";
     renewBox("aze", !!azeOn);
     $("ro-spf").textContent = supplyText(s.spf.from, s.spf.until, "unos 40 días", "Si te dura mucho más, te estás poniendo poco.");
     renewBox("spf", true);
+    var hasArb = !!st.opened.arb;
+    $("ro-arb").textContent = !hasArb ? "Cuando te llegue y la abras, toca «La abrí hoy» para que se agregue a tu mañana de axilas."
+      : !st.axStart ? "Empieza la rutina de axilas en Hoy para que cuente cuánto te dura."
+      : supplyText(s.arb.from, s.arb.until, "unas 150 mañanas");
+    renewBox("arb", true, !hasArb);
   }
   function renderSettings() {
     var si = $("start");
@@ -1188,6 +1285,9 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
       ul.appendChild(li);
     });
     $("pauses-empty").hidden = S.settings.pauses.length > 0;
+    var ax = $("ax-start");
+    if (doc.activeElement !== ax) ax.value = S.settings.axStart || "";
+    $("ax-start-hint").textContent = S.settings.axStart ? "Si la borras, se quita la rutina de axilas de Hoy." : "Todavía no la empiezas. También la puedes empezar desde Hoy.";
     renderBackup();
   }
   function renderBackup() {
@@ -1301,7 +1401,12 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
     Object.keys(imp.days).forEach(function (d) {
       S.days[d] = S.days[d] ? K.mergeDay(S.days[d], imp.days[d]) : imp.days[d];
     });
-    if (imp.settings) S.settings = imp.settings;
+    if (imp.settings) {
+      var o = {};
+      Object.keys(S.settings.opened).forEach(function (k) { o[k] = S.settings.opened[k]; });
+      Object.keys(imp.settings.opened).forEach(function (k) { o[k] = imp.settings.opened[k]; });
+      S.settings = K.cleanSettings({ start: imp.settings.start, pauses: imp.settings.pauses, opened: o, axStart: imp.settings.axStart || S.settings.axStart });
+    }
     touch(0);
     render();
     toast(imp.count ? "Listo, se importaron " + plural(imp.count, "día", "días") : "Listo, se importaron tus ajustes");
@@ -1365,12 +1470,14 @@ textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px sol
     if (b) select(b.getAttribute("data-date"), true);
   });
   $("start").addEventListener("change", function (e) { setStart(e.target.value); });
+  $("ax-start").addEventListener("change", function (e) { setAxStart(e.target.value); });
+  $("ax-go").addEventListener("click", function () { setAxStart(S.today); toast("Listo, rutina de axilas desde hoy"); });
   $("reset").addEventListener("click", function () { $("reset-confirm").hidden = false; $("reset").hidden = true; $("reset-yes").focus(); });
   $("reset-no").addEventListener("click", function () { $("reset-confirm").hidden = true; $("reset").hidden = false; $("reset").focus(); });
   $("reset-yes").addEventListener("click", function () {
     $("reset-confirm").hidden = true;
     $("reset").hidden = false;
-    S.settings = K.cleanSettings({ start: S.today, pauses: [], opened: S.settings.opened });
+    S.settings = K.cleanSettings({ start: S.today, pauses: [], opened: S.settings.opened, axStart: S.settings.axStart });
     touch();
     select(S.today, true);
   });
