@@ -99,6 +99,69 @@ test("leer un respaldo", () => {
   assert.equal(K.parseBackup(null), null);
 });
 
+test("axilas: nada hasta que empiezas, y no se mezcla con la cara", () => {
+  assert.equal(ST.axStart, null);
+  assert.deepEqual(K.steps("2026-12-11", ST).ax, []);
+  const st = K.cleanSettings({ start: "2026-10-26", axStart: "2026-12-11" });
+  assert.deepEqual(K.steps("2026-12-10", st).ax, []);
+  assert.deepEqual(K.steps("2026-12-11", st).am, K.steps("2026-12-11", ST).am);
+  // los pasos de axilas no cuentan para completar el día de la cara
+  const day = K.cleanDay({ am: { am_clean: true, am_nia: true, am_aze: true, am_hb: true, am_spf: true }, pm: { pm_clean: true, pm_ret: true, pm_hb: true } });
+  assert.equal(K.status("2026-12-11", st, day).full, K.status("2026-12-11", ST, day).full);
+});
+
+test("axilas: azelaico en noches alternas las primeras 2 semanas", () => {
+  const st = K.cleanSettings({ start: "2026-10-26", axStart: "2026-12-11" });
+  assert.deepEqual(K.steps("2026-12-11", st).ax, ["ax_am", "ax_pm"]);
+  assert.deepEqual(K.steps("2026-12-12", st).ax, ["ax_am"]);
+  assert.deepEqual(K.steps("2026-12-13", st).ax, ["ax_am", "ax_pm"]);
+  assert.deepEqual(K.steps("2026-12-24", st).ax, ["ax_am"]);
+  assert.equal(K.axInfo("2026-12-24", st).ramp, true);
+  assert.equal(K.axInfo("2026-12-11", st).rampEnd, "2026-12-24");
+  assert.deepEqual(K.steps("2026-12-25", st).ax, ["ax_am", "ax_pm"]);
+  assert.deepEqual(K.steps("2026-12-26", st).ax, ["ax_am", "ax_pm"]);
+  assert.equal(K.axInfo("2026-12-25", st).ramp, false);
+  // las pausas de la cara no mueven la rutina de axilas
+  const sp = K.cleanSettings({ start: "2026-10-26", axStart: "2026-12-11", pauses: ["2026-12-11", "2026-12-12"] });
+  assert.deepEqual(K.steps("2026-12-13", sp).ax, ["ax_am", "ax_pm"]);
+});
+
+test("axilas: la arbutina entra el día que la abres", () => {
+  const st = K.cleanSettings({ start: "2026-10-26", axStart: "2026-12-11", opened: { arb: "2026-12-14" } });
+  assert.equal(K.axInfo("2026-12-13", st).arb, false);
+  assert.equal(K.axInfo("2026-12-14", st).arb, true);
+});
+
+test("axilas: los envases se acaban antes porque se comparten", () => {
+  const st = K.cleanSettings({ start: "2026-10-26", axStart: "2026-12-11", opened: { arb: "2026-12-14", spf: "2026-10-28" } });
+  const s = K.supply(st);
+  assert.equal(s.nia.until, "2027-01-31");
+  assert.equal(s.aze.from, "2026-11-23");
+  assert.equal(s.aze.until, "2027-01-24");
+  assert.equal(s.arb.from, "2026-12-14");
+  assert.equal(s.arb.until, "2027-05-12");
+  assert.equal(s.spf.until, "2026-12-06");
+  // sin rutina de axilas todo queda igual que antes
+  assert.equal(K.supply(ST).nia.until, "2027-03-24");
+  assert.equal(K.supply(ST).arb, null);
+});
+
+test("datos viejos sin axilas siguen cargando, y juntar días incluye axilas", () => {
+  const old = K.cleanSettings({ start: "2026-10-26", pauses: [], opened: { spf: "2026-10-28" } });
+  assert.equal(old.axStart, null);
+  assert.equal(old.opened.spf, "2026-10-28");
+  assert.equal(K.cleanSettings({ start: "2026-10-26", axStart: "2026-02-30" }).axStart, null);
+  const d = K.cleanDay({ am: { am_spf: true } });
+  assert.deepEqual(d.ax, {});
+  assert.equal(K.isEmptyDay(K.cleanDay({ ax: { ax_am: true } })), false);
+  assert.equal(K.isEmptyDay(K.cleanDay({ ax: { ax_am: false, junk: true } })), true);
+  const m = K.mergeDay(K.cleanDay({ ax: { ax_am: true } }), K.cleanDay({ ax: { ax_pm: true } }));
+  assert.deepEqual(Object.keys(m.ax).sort(), ["ax_am", "ax_pm"]);
+  const imp = K.parseBackup({ settings: { start: "2026-10-26", axStart: "2026-12-11" }, days: { "2026-12-11": { ax: { ax_am: true } } } });
+  assert.equal(imp.count, 1);
+  assert.equal(imp.settings.axStart, "2026-12-11");
+});
+
 test("antes de las 4 a. m. cuenta como la noche anterior", () => {
   assert.equal(K.today(new Date(2026, 9, 27, 1, 30)), "2026-10-26");
   assert.equal(K.today(new Date(2026, 9, 27, 9, 0)), "2026-10-27");
